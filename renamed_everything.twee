@@ -1,0 +1,542 @@
+:: StoryTitle
+test
+
+
+:: StoryData
+{
+  "ifid": "F2AB26D6-F4C5-4594-827E-33C17F4CB3DE",
+  "format": "Harlowe",
+  "format-version": "3.3.9",
+  "start": "check your name",
+  "tag-colors": {
+    "prologue": "green",
+    "dehors": "purple",
+    "i'm-going": "green",
+    "text": "green",
+    "mail_uncle": "purple",
+    "phone_break": "yellow",
+    "look_pc": "orange",
+    "repair_shop": "green"
+  },
+  "zoom": 1
+}
+
+
+:: Go to the repair shop [repair_shop] {"position":"875,775","size":"100,100"}
+<html>
+
+<head>
+    <title>Go to repair shop</title>
+    <link rel="stylesheet" href="style_main.css">
+</head>
+
+<body>
+    <div class="content">
+        <div class="title_passage">
+            <h1>Go to repair shop</h1>
+        </div>
+        <p>He can't really do anything for you since the ram shortage hits everyone and you're way too poor to afford anything.  </p>
+    </div>
+  <audio autoplay>
+  <source src="https://mp3tourl.com/audio/1794416971863-b08aac24-a0b8-49f5-959f-80b0914f6990.mp3">
+  </audio>
+</body>
+
+</html>
+(css:"color: black; text-decoration: overline;")[[you return at home]]
+
+
+:: You don't repair it [phone_break] {"position":"700,500","size":"100,100"}
+<html> 
+<body>
+<p class="consequence"> <strong>You didn't help your uncle, and your phone falls and breaks.</strong></p>
+<p class="donc"> You are way too poor to repair your phone so you just decide to stay home and make one with the couch.</p>
+<audio autoplay >
+<source src="https://videotourl.com/audio/1792760287079-2a4a4da7-5d9e-4c69-b8d0-8788fc127f22.mp3"
+type="audio/mp3">
+</audio>
+</body>
+</html>
+(css:"color: black; text-decoration: overline;")[[you stay in the house]] - - - [[you go out into the street]]
+
+
+:: check your name {"position":"925,75","size":"100,100"}
+(set: $playerName to (prompt: "What is your name?", "Player"))
+“Is your name $playerName?” 
+(css:"color: white; text-decoration: overline;")[[Yes, that is correct|prologue]] 
+(css:"color: white; text-decoration: overline;")[[No, let me change it|check your name]]
+
+
+:: death {"position":"1475,1800","size":"100,100"}
+<html>
+<body>
+	<audio autoplay>
+		<source src="https://videotourl.com/audio/1796994060351-292008d1-ef72-4df5-a14f-d34c8f0ba425.mp3">
+	</audio>
+</body>
+
+</html>
+
+
+:: he jumps on you {"position":"1300,1125","size":"100,100"}
+<html>
+<body>
+	<audio autoplay>
+		<source src="https://mp3tourl.com/audio/1794838452630-5655c73c-e9f6-4ca3-8a7d-98496d60a75f.mp3">
+	</audio>
+	<p>He lunges at you before you have time to react. His weight knocks you to the ground, and you feel the cold floor against your back. There is no time to fight back or run. Everything goes dark.</p>
+</body>
+
+</html>
+
+(css:"color: black; text-decoration: overline;")[[death]]
+
+
+:: i'm going [i'm-going] {"position":"875,325","size":"100,100"}
+<html>
+<body> 
+<h1>Just arrived</h1>
+<p>You arrived safely at your uncle's house. You enter the house. You have nothing special to do, so you just stay inside, waiting and wandering around. All the rooms are open except his bedroom. You guess he doesn't want you to see it. While you're looking at your phone, you receive a message from your uncle.</p>
+<audio autoplay>
+<source src="https://mp3tourl.com/audio/1794415657648-af695273-5faf-4ace-af16-56649e62e57f.mp3">
+</audio>
+</body>
+
+</html> 
+(css:"color: black; text-decoration: overline;")[[you read the mail]]
+
+
+:: in the bathroom {"position":"1025,1850","size":"100,100"}
+<html>
+<body>
+	<p>The man comes into the bathroom. You try to stab him, but your hands are shaking, and your attack is clumsy. He grabs your arm, and the knife falls to the floor. He overpowers you, and that is the end.</p>
+</body>
+
+</html>
+(css:"color: black; text-decoration: overline;")[[death]]
+
+
+:: in the bedroom {"position":"450,2200","size":"100,100"}
+<html>
+<body>
+	<audio autoplay>
+		<source src="https://videotourl.com/audio/1796995518193-93683eff-61ef-4433-8a80-6f437275121a.mp3">
+	</audio>
+	<p>The police arrive while the man is searching the toilet and the other rooms. You hear sirens outside, and you stay silent until the officers find him. You are saved.</p>
+</body>
+
+</html>
+[[win]]
+
+
+:: in the restroom {"position":"875,1950","size":"100,100"}
+<html>
+<body>
+	<audio autoplay>
+		<source src="https://videotourl.com/audio/1796995903503-30086b3b-951d-48c8-9d5a-3df4f55d7491.mp3">
+	</audio>
+	<p>The man comes in and kills you, because he is too fired up to stop after all this chase.</p>
+</body>
+
+</html>
+[[death]]
+
+
+:: prologue [prologue] {"position":"850,200","size":"100,100"}
+<html>
+<body> 
+<h1>Prologue</h1>
+<p>It's summer. You're a teenager, and you want some money for your vacation, so you contact all your close family, asking if they have a job for you. Your uncle replies that he is going on a weekend vacation to Thailand, so he asks you to look after his house for the weekend for $25 per day.</p>
+<audio autoplay>
+<source src="https://mp3tourl.com/audio/1794416435794-03a4935b-a1a5-4f61-b5a8-181ae1397a92.mp3">
+</audio>
+</body>
+
+</html> 
+(css:"color: black; text-decoration: overline;")[[i'm going]]
+
+
+:: the day after {"position":"675,1350","size":"100,100"}
+<html>
+<body>
+	<audio autoplay>
+		<source src="https://videotourl.com/audio/1796994662442-0a3dd59c-3b5d-4f33-b3cd-5f9d98e84026.wav">
+	</audio>
+	<p>You find the situation strange and are terrified, though you try not to show it.</p>
+	<p>Time skips forward. In the evening, you make yourself dinner and eat it in the living room. You are exhausted, so you leave everything as it is and don't clear the table because you're a lazy teen..</p>
+	<p>While you're watching a film, you notice a silhouette outside. What will you do about it?</p>
+</body>
+
+</html>
+(css:"color: black; text-decoration: overline;")[[you lower the shutters]] - - - [[you're changing rooms]]
+
+
+:: unused passage {"position":"350,1050","size":"100,100"}
+
+
+
+:: win {"position":"775,2225","size":"100,100"}
+<html>
+<body>
+	<audio autoplay>
+		<source src="https://videotourl.com/audio/1796996306111-5bd0f5ab-6877-41a4-9915-e55d280606f0.mp3">
+	</audio>
+</body>
+
+</html>
+
+
+:: you close the back door {"position":"575,1700","size":"100,100"}
+<html>
+<body>
+	<audio autoplay>
+		<source src="https://videotourl.com/audio/1796994285740-2009c585-afef-447f-b2f3-058dd0ba9417.mp3">
+	</audio>
+	<p>The man goes around the back of the house too. This gives you a little time to think. You could grab the knife from the kitchen, close the window (it has been open all evening), or head to the living room near the stairs to get your phone.</p>
+</body>
+
+</html>
+(css:"color: black; text-decoration: overline;")[[you close the window]] - - - [[you take a knife]] - - - [[you take your phone]]
+
+
+:: you close the main door {"position":"1050,1450","size":"100,100"}
+<html>
+<body>
+	<audio autoplay>
+		<source src="https://videotourl.com/audio/1796994285740-2009c585-afef-447f-b2f3-058dd0ba9417.mp3">
+	</audio>
+	<p>You lock the front door, but you soon hear footsteps on the gravel outside. The man ran around the back of the house, found the back door open, and slipped inside. By the time you turn around, he is already there.</p>
+</body>
+
+</html>
+(css:"color: black; text-decoration: overline;")[[death]]
+
+
+:: you close the window {"position":"1100,1600","size":"100,100"}
+<html>
+<body>
+	<audio autoplay>
+		<source src="https://videotourl.com/audio/1796996287957-0ba33c18-5e8d-45b8-ba3e-9f2a84fcd7af.mp3">
+	</audio>
+	<p>You close the window and lock it, but the man has already seen you through the glass. He walks around to the front of the house, pushes open the main door, which is still unlocked, and comes in. He finds you before you can react.</p>
+</body>
+
+</html>
+(css:"color: black; text-decoration: overline;")[[death]]
+
+
+:: you don't open it {"position":"1475,875","size":"100,100"}
+<html>
+<body> 
+<h1>nah</h1>
+<p>Nah, you don't want to do it, so you look at his computer...</p>
+</body>
+
+</html> 
+[[you fall]]
+
+
+:: you fall {"position":"1275,925","size":"100,100"}
+
+
+
+:: you go out into the street [dehors] {"position":"900,625","size":"100,100"}
+<html>
+    <meta charset="utf-8">
+    <head>
+        <h1>You end up going outside</h1>
+    </head>
+    <body>
+        <div id="main_text">You walk alongside some weird man to the computer store, but to be fair you live in Grenoble so it's usual.</div> 
+        <audio autoplay>
+        	<source src="https://mp3tourl.com/audio/1794416823450-2e030a06-9b89-4d18-8e38-a52ed5bd4f92.mp3">
+        </audio>
+    </body>
+</html>
+(css:"color: black; text-decoration: overline;")[[Go to the repair shop]]
+
+
+:: you go to sleep {"position":"675,1225","size":"100,100"}
+<html>
+<body>
+	<audio autoplay>
+		<source src="https://videotourl.com/audio/1796994438392-013b767e-aca9-41c0-9ed8-f7f854d70773.mp3">
+	</audio>
+	<p>You are exhausted after a long and stressful evening. You turn off the lights, lock what he can, and head upstairs to bed. Sleep comes quickly, but it is restless, and you wake up more than once with the uneasy feeling that something is wrong.</p>
+</body>
+
+</html>
+
+[[the day after]]
+
+
+:: you lower the shutters {"position":"1075,1250","size":"100,100"}
+<html>
+<body>
+	<audio autoplay>
+	</audio>
+	<p>You lower the shutters, hoping to block the view from outside. The man is watching from the garden, and he rushes toward the window. He runs at the glass, and it shatters. You don't have time to move before he reaches you.</p>
+</body>
+
+</html>
+(css:"color: black; text-decoration: overline;")[[death]]
+
+
+:: you open it {"position":"1325,775","size":"100,100"}
+<html>
+<body> 
+<h1>MY EYES</h1>
+<p>It's totally for his bank, you know.</p>
+</body>
+
+</html> 
+[[you fall]]
+
+
+:: you read the mail [mail_uncle] {"position":"900,475","size":"100,100"}
+<html>
+<body> 
+<h1>Looking through the mail</h1>
+<p>Your uncle asks you to look at his computer because it sipmply does not function anymore. He asks if you can repair it since you do computer science. ( obviously computer science implies being a hardware expert, right?)</p> (css:"color: black; text-decoration: overline;")[[You don't repair it]]		- - -		 [[you repair]]
+<audio autoplay>
+<source src="https://mp3tourl.com/audio/1794416120977-c9712876-1466-4d43-9d4c-7f2d8a99b916.mp3">
+</audio>
+</body>
+
+</html>
+
+
+:: you repair [look_pc] {"position":"1075,525","size":"100,100"}
+<html>
+<h1>You are looking at your uncle's computer</h1>
+<body>
+<p>You see that a part of the RAM is broken. You have to go to the store.</p>
+</body>
+
+</html>
+(css:"color: black; text-decoration: overline;")[[you go out into the street]]
+
+
+:: you return at home {"position":"875,900","size":"100,100"}
+<html>
+<body>
+	<p>On the way back, he notices a man following him. He doesn't know whether to be afraid or to tell himself it's nothing. His heart pounds, and he has to decide quickly.</p>
+</body>
+
+</html>
+(css:"color: black; text-decoration: overline;")[[you run]] - - - [[you walk]]
+
+
+:: you run {"position":"875,1050","size":"100,100"}
+<html>
+<body>
+	<audio autoplay>
+		<source src="https://mp3tourl.com/audio/1794838179336-124a5b79-2012-42e4-a170-0e512cec4e42.mp3">
+	</audio>
+	<p>He starts running, and the man chases after him. Fear takes over completely. By the time he reaches the house, he is so terrified that he soils himself.</p>
+</body>
+
+</html>
+
+(css:"color: black; text-decoration: overline;")[[you go to sleep]]
+
+
+:: you stay in the house {"position":"600,775","size":"100,100"}
+(set: $telCasse to true)
+<html>
+<body>
+	<audio autoplay>
+		<source src="https://mp3tourl.com/audio/1794837877339-b633a09c-f202-4b0f-8697-7d9364521fe0.mp3">
+	</audio>
+	<p>You sit down in front of the TV and try to act normal, but you have the feeling that someone is watching you through the window. You ignore it and pretend nothing is wrong.</p>
+</body>
+
+</html>
+
+(css:"color: black; text-decoration: overline;")[[you go to sleep]]
+
+
+:: you take a knife {"position":"925,1650","size":"100,100"}
+<html>
+<body>
+	<audio autoplay>
+		<source src="https://videotourl.com/audio/1796996114064-00df7ebe-b74c-436a-97ad-f7d013113de0.mp3">
+	</audio>
+	<p>You grab the knife from the kitchen and hold it tightly. You know you can't stay where you are, so you look for somewhere to hide. You decide to go either to the toilet or to the bathroom, where you can lock yourself in.</p>
+</body>
+
+</html>
+(css:"color: black; text-decoration: overline;")
+[[in the restroom]] - - - [[in the bathroom]]
+
+
+:: you take your phone {"position":"450,1925","size":"100,100"}
+<html>
+<body>
+	<audio autoplay>
+		<source src="https://videotourl.com/audio/1796995746007-aafd3b25-09b0-4fe1-9121-17b1c402be93.mp3">
+	</audio>
+	<p>You call the police while going upstairs. You then hide either in the bedroom or in the bathroom, hoping they arrive in time.</p>
+</body>
+
+</html>
+(css:"color: black; text-decoration: overline;")(if: $telCasse is true)
+You can't call the police since you haven't fixed your phone, and you don't have time to go back to the kitchen to grab something to defend yourself. [[death]]](else:)[[in the restroom]] - - - [[in the bedroom]]
+
+
+:: you walk {"position":"1075,1050","size":"100,100"}
+<html>
+<body>
+	<audio autoplay>
+		<source src="https://mp3tourl.com/audio/1794838264940-cde9fe01-440a-470e-96a3-fe652521a3ae.mp3">
+	</audio>
+	<p>He keeps walking calmly along the street, but the man behind him breaks into a run. He catches up quickly and attacks from behind. That is the end.</p>
+</body>
+
+</html>
+[[he jumps on you]]
+
+
+:: you're changing rooms {"position":"675,1525","size":"100,100"}
+<html>
+<body>
+	<audio autoplay>
+		<source src="https://videotourl.com/audio/1796995176472-1b9df58d-f857-4391-a471-02f421426e51.mp3">
+	</audio>
+	<p>Tired of everything and stressed out, you go to bed.</p>
+	<p>During the night, you hear noises. You go down to the kitchen and see the man outside again.</p>
+	<p>You have to act quickly, your mind flows with ideas and worries. What do you do?</p>
+</body>
+
+</html>
+(css:"color: black; text-decoration: overline;")[[you close the back door]] - - - [[you close the main door]] - - - [[you close the window]]
+
+
+:: StoryStylesheet [stylesheet]
+/* PASSAGE PROLOGUE */
+tw-story[tags~="prologue"] {
+    background-image: url("https://static.actu.fr/uploads/2022/05/p1090758-paris-xiv-rue-emile-richard-rwk.jpg");
+    background-size: cover;
+}
+tw-passage[tags~="prologue"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+
+/* PASSAGE IM_GOING */
+tw-story[tags~="i'm-going"] {
+    background-image: url(https://wallpapers.com/images/hd/nice-house-pictures-22z0s105jhsgqp7m.jpg);
+}
+tw-passage[tags~="i'm-going"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+
+/* PASSAGE MAIL UNCLE */
+tw-story[tags~="mail_uncle"] {
+    background-image: url("https://media.istockphoto.com/id/1088347818/fr/photo/email-de-lecture-homme-sur-smartphone.jpg?s=1024x1024&w=is&k=20&c=2w8fJ31ZDI_MyzVOOW37rog7GG9Xb4PC0Evg1m59FBY=");
+    background-size: cover;
+}
+tw-passage[tags~="mail_uncle"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+
+/* Passage phone break */
+tw-story[tags~="phone_break"] {
+	background-image: url(https://www.buzzwebzine.fr/wp-content/uploads/2016/06/smartphone-ecran-casse.jpg);
+  	background-size : cover;
+}
+
+tw-passage[tags~="phone_break"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+
+
+/* Passage look pc */
+tw-story[tags~="look_pc"]{
+	background-image: url(https://iconeyecare.com/wp-content/uploads/sites/2/2018/12/workplace-vision-problems-scaled.jpg);
+    background-size : cover;
+
+}
+tw-passage[tags~="look_pc"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+
+
+/* Passage 3 */
+tw-story[tags~="dehors"]{
+	background-image : url(https://thumbs.dreamstime.com/b/boulevard-avenue-tree-lined-pedestrian-path-la-plata-argentina-peaceful-urban-green-space-walking-resting-413470606.jpg);
+    background-size : cover;
+}
+tw-passage[tags~="dehors"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+
+/*Passage repair shop*/
+tw-story[tags~="repair_shop"]{
+	background-image: url("https://www.gsm-express.fr/wp-content/uploads/2025/03/magasin-reparation-telephone-lille.jpg");
+    background-size : cover;
+}
+tw-passage[tags~="repair_shop"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
