@@ -16,7 +16,14 @@ test
     "mail_uncle": "purple",
     "phone_break": "yellow",
     "look_pc": "orange",
-    "repair_shop": "green"
+    "repair_shop": "green",
+    "returnAtHome": "green",
+    "run": "red",
+    "walk": "yellow",
+    "sleep": "green",
+    "nextDay": "red",
+    "lowerShutters": "red",
+    "death": "green"
   },
   "zoom": 1
 }
@@ -24,16 +31,10 @@ test
 
 :: Go to the repair shop [repair_shop] {"position":"875,775","size":"100,100"}
 <html>
-
-<head>
-    <title>Go to repair shop</title>
-    <link rel="stylesheet" href="style_main.css">
-</head>
-
 <body>
     <div class="content">
         <div class="title_passage">
-            <h1>Go to repair shop</h1>
+            <h1>Repair shop</h1>
         </div>
         <p>He can't really do anything for you since the ram shortage hits everyone and you're way too poor to afford anything.  </p>
     </div>
@@ -60,14 +61,14 @@ type="audio/mp3">
 (css:"color: black; text-decoration: overline;")[[you stay in the house]] - - - [[you go out into the street]]
 
 
-:: check your name {"position":"925,75","size":"100,100"}
+:: check your name [checkName] {"position":"925,75","size":"100,100"}
 (set: $playerName to (prompt: "What is your name?", "Player"))
 “Is your name $playerName?” 
 (css:"color: white; text-decoration: overline;")[[Yes, that is correct|prologue]] 
 (css:"color: white; text-decoration: overline;")[[No, let me change it|check your name]]
 
 
-:: death {"position":"1475,1800","size":"100,100"}
+:: death [death] {"position":"1475,1800","size":"100,100"}
 <html>
 <body>
 	<audio autoplay>
@@ -78,7 +79,7 @@ type="audio/mp3">
 </html>
 
 
-:: he jumps on you {"position":"1300,1125","size":"100,100"}
+:: he jumps on you [heJumps] {"position":"1300,1125","size":"100,100"}
 <html>
 <body>
 	<audio autoplay>
@@ -106,7 +107,7 @@ type="audio/mp3">
 (css:"color: black; text-decoration: overline;")[[you read the mail]]
 
 
-:: in the bathroom {"position":"1025,1850","size":"100,100"}
+:: in the bathroom [inTheBathroom] {"position":"1025,1850","size":"100,100"}
 <html>
 <body>
 	<p>The man comes into the bathroom. You try to stab him, but your hands are shaking, and your attack is clumsy. He grabs your arm, and the knife falls to the floor. He overpowers you, and that is the end.</p>
@@ -116,7 +117,7 @@ type="audio/mp3">
 (css:"color: black; text-decoration: overline;")[[death]]
 
 
-:: in the bedroom {"position":"450,2200","size":"100,100"}
+:: in the bedroom [inTheBedroom] {"position":"450,2200","size":"100,100"}
 <html>
 <body>
 	<audio autoplay>
@@ -129,7 +130,7 @@ type="audio/mp3">
 [[win]]
 
 
-:: in the restroom {"position":"875,1950","size":"100,100"}
+:: in the restroom [inTheRestroom] {"position":"875,1950","size":"100,100"}
 <html>
 <body>
 	<audio autoplay>
@@ -156,7 +157,7 @@ type="audio/mp3">
 (css:"color: black; text-decoration: overline;")[[i'm going]]
 
 
-:: the day after {"position":"675,1350","size":"100,100"}
+:: the day after [nextDay] {"position":"675,1350","size":"100,100"}
 <html>
 <body>
 	<audio autoplay>
@@ -175,7 +176,7 @@ type="audio/mp3">
 
 
 
-:: win {"position":"775,2225","size":"100,100"}
+:: win [win] {"position":"775,2225","size":"100,100"}
 <html>
 <body>
 	<audio autoplay>
@@ -186,7 +187,7 @@ type="audio/mp3">
 </html>
 
 
-:: you close the back door {"position":"575,1700","size":"100,100"}
+:: you close the back door [closeBackDoor] {"position":"575,1700","size":"100,100"}
 <html>
 <body>
 	<audio autoplay>
@@ -199,7 +200,7 @@ type="audio/mp3">
 (css:"color: black; text-decoration: overline;")[[you close the window]] - - - [[you take a knife]] - - - [[you take your phone]]
 
 
-:: you close the main door {"position":"1050,1450","size":"100,100"}
+:: you close the main door [closeMainDoor] {"position":"1050,1450","size":"100,100"}
 <html>
 <body>
 	<audio autoplay>
@@ -212,7 +213,7 @@ type="audio/mp3">
 (css:"color: black; text-decoration: overline;")[[death]]
 
 
-:: you close the window {"position":"1100,1600","size":"100,100"}
+:: you close the window [closeWindow] {"position":"1100,1600","size":"100,100"}
 <html>
 <body>
 	<audio autoplay>
@@ -225,7 +226,7 @@ type="audio/mp3">
 (css:"color: black; text-decoration: overline;")[[death]]
 
 
-:: you don't open it {"position":"1475,875","size":"100,100"}
+:: you don't open it [dontOpenIt] {"position":"1475,875","size":"100,100"}
 <html>
 <body> 
 <h1>nah</h1>
@@ -236,7 +237,7 @@ type="audio/mp3">
 [[you fall]]
 
 
-:: you fall {"position":"1275,925","size":"100,100"}
+:: you fall [fall] {"position":"1275,925","size":"100,100"}
 
 
 
@@ -256,7 +257,7 @@ type="audio/mp3">
 (css:"color: black; text-decoration: overline;")[[Go to the repair shop]]
 
 
-:: you go to sleep {"position":"675,1225","size":"100,100"}
+:: you go to sleep [sleep] {"position":"675,1225","size":"100,100"}
 <html>
 <body>
 	<audio autoplay>
@@ -270,7 +271,7 @@ type="audio/mp3">
 [[the day after]]
 
 
-:: you lower the shutters {"position":"1075,1250","size":"100,100"}
+:: you lower the shutters [lowerShutters] {"position":"1075,1250","size":"100,100"}
 <html>
 <body>
 	<audio autoplay>
@@ -282,7 +283,7 @@ type="audio/mp3">
 (css:"color: black; text-decoration: overline;")[[death]]
 
 
-:: you open it {"position":"1325,775","size":"100,100"}
+:: you open it [openIt] {"position":"1325,775","size":"100,100"}
 <html>
 <body> 
 <h1>MY EYES</h1>
@@ -317,7 +318,7 @@ type="audio/mp3">
 (css:"color: black; text-decoration: overline;")[[you go out into the street]]
 
 
-:: you return at home {"position":"875,900","size":"100,100"}
+:: you return at home [returnAtHome] {"position":"875,900","size":"100,100"}
 <html>
 <body>
 	<p>On the way back, he notices a man following him. He doesn't know whether to be afraid or to tell himself it's nothing. His heart pounds, and he has to decide quickly.</p>
@@ -327,7 +328,7 @@ type="audio/mp3">
 (css:"color: black; text-decoration: overline;")[[you run]] - - - [[you walk]]
 
 
-:: you run {"position":"875,1050","size":"100,100"}
+:: you run [run] {"position":"875,1050","size":"100,100"}
 <html>
 <body>
 	<audio autoplay>
@@ -341,7 +342,7 @@ type="audio/mp3">
 (css:"color: black; text-decoration: overline;")[[you go to sleep]]
 
 
-:: you stay in the house {"position":"600,775","size":"100,100"}
+:: you stay in the house [stayInHouse] {"position":"600,775","size":"100,100"}
 (set: $telCasse to true)
 <html>
 <body>
@@ -356,7 +357,7 @@ type="audio/mp3">
 (css:"color: black; text-decoration: overline;")[[you go to sleep]]
 
 
-:: you take a knife {"position":"925,1650","size":"100,100"}
+:: you take a knife [takeKnife] {"position":"925,1650","size":"100,100"}
 <html>
 <body>
 	<audio autoplay>
@@ -370,7 +371,7 @@ type="audio/mp3">
 [[in the restroom]] - - - [[in the bathroom]]
 
 
-:: you take your phone {"position":"450,1925","size":"100,100"}
+:: you take your phone [takePhone] {"position":"450,1925","size":"100,100"}
 <html>
 <body>
 	<audio autoplay>
@@ -384,7 +385,7 @@ type="audio/mp3">
 You can't call the police since you haven't fixed your phone, and you don't have time to go back to the kitchen to grab something to defend yourself. [[death]]](else:)[[in the restroom]] - - - [[in the bedroom]]
 
 
-:: you walk {"position":"1075,1050","size":"100,100"}
+:: you walk [walk] {"position":"1075,1050","size":"100,100"}
 <html>
 <body>
 	<audio autoplay>
@@ -397,7 +398,7 @@ You can't call the police since you haven't fixed your phone, and you don't have
 [[he jumps on you]]
 
 
-:: you're changing rooms {"position":"675,1525","size":"100,100"}
+:: you're changing rooms [changingRooms] {"position":"675,1525","size":"100,100"}
 <html>
 <body>
 	<audio autoplay>
@@ -530,6 +531,413 @@ tw-story[tags~="repair_shop"]{
     background-size : cover;
 }
 tw-passage[tags~="repair_shop"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+tw-story[tags~="returnAtHome"]{
+	background-image : url(https://thumbs.dreamstime.com/b/boulevard-avenue-tree-lined-pedestrian-path-la-plata-argentina-peaceful-urban-green-space-walking-resting-413470606.jpg);
+    background-size : cover;
+}
+
+tw-passage[tags~="returnAtHome"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+tw-story[tags~="run"]{
+	background-image : url(https://thumbs.dreamstime.com/b/boulevard-avenue-tree-lined-pedestrian-path-la-plata-argentina-peaceful-urban-green-space-walking-resting-413470606.jpg);
+    background-size : cover;
+}
+
+tw-passage[tags~="run"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+tw-story[tags~="walk"]{
+	background-image : url(https://thumbs.dreamstime.com/b/boulevard-avenue-tree-lined-pedestrian-path-la-plata-argentina-peaceful-urban-green-space-walking-resting-413470606.jpg);
+    background-size : cover;
+}
+
+tw-passage[tags~="walk"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+tw-story[tags~="sleep"]{
+	background-image : url(https://a0.muscache.com/im/pictures/BnbProperty/BnbProperty-1608222276926183706/original/2a3bf3bd-bd34-4905-8b90-2fe05f886296.jpeg?im_w=1440);
+    background-size : cover;
+}
+
+tw-passage[tags~="sleep"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+tw-story[tags~="nextDay"]{
+	background-image : url(https://a0.muscache.com/im/pictures/BnbProperty/BnbProperty-1608222363883886785/original/5d2c858c-f935-4a30-991f-a3dfd66ecc73.jpeg?im_w=1680);
+    background-size : cover;
+}
+
+tw-passage[tags~="nextDay"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+tw-story[tags~="lowerShutters"]{
+	background-image : url(https://a0.muscache.com/im/pictures/BnbProperty/BnbProperty-1609553707421500547/original/001b9277-4ef0-4ed9-bac1-0d8bbabb2e6d.jpeg?im_w=480);
+    background-size : cover;
+}
+
+tw-passage[tags~="lowerShutters"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+tw-story[tags~="death"]{
+	background-image : url(https://www.ag-funeral.be/wp-content/uploads/2024/08/238470_073-AampG-Funeral-Group-06-2022_3242x2160-scaled-800x0-c-default-800x0-c-default.jpg);
+    background-size : cover;
+}
+
+tw-passage[tags~="death"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+/* Passage check your name */
+tw-story[tags~="checkName"]{
+	background-image : url(https://a0.muscache.com/im/pictures/hosting/Hosting-1683221200277050191/original/a73c4d47-1354-4fa7-8a01-ec60391d7419.jpeg?im_w=1440);
+    background-size : cover;
+}
+
+tw-passage[tags~="checkName"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+/* Passage he jumps on you */
+tw-story[tags~="heJumps"]{
+	background-image : url(https://a0.muscache.com/im/pictures/hosting/Hosting-1683221200277050191/original/89910ca8-09c3-4635-8d72-96b22b51ce25.jpeg?im_w=1440);
+    background-size : cover;
+}
+
+tw-passage[tags~="heJumps"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+/* Passage in the bathroom */
+tw-story[tags~="inTheBathroom"]{
+	background-image : url(https://a0.muscache.com/im/pictures/hosting/Hosting-1683221200277050191/original/971221b8-39b3-4eda-8cf9-9009fa3c58de.jpeg?im_w=1440);
+    background-size : cover;
+}
+
+tw-passage[tags~="inTheBathroom"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+/* Passage in the bedroom */
+tw-story[tags~="inTheBedroom"]{
+	background-image : url(https://a0.muscache.com/im/pictures/hosting/Hosting-1683221200277050191/original/9f26eba1-3e5b-44a9-815a-d3f0878dd311.jpeg?im_w=1440);
+    background-size : cover;
+}
+
+tw-passage[tags~="inTheBedroom"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+/* Passage in the restroom */
+tw-story[tags~="inTheRestroom"]{
+	background-image : url(https://a0.muscache.com/im/pictures/hosting/Hosting-1683221200277050191/original/fd7a5e19-8e2e-4e09-a993-30084e1d3ef8.jpeg?im_w=1440);
+    background-size : cover;
+}
+
+tw-passage[tags~="inTheRestroom"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+/* Passage win */
+tw-story[tags~="win"]{
+	background-image : url(https://a0.muscache.com/im/pictures/hosting/Hosting-1683221200277050191/original/768e48ec-8eec-4119-b017-a220af864163.jpeg?im_w=1440);
+    background-size : cover;
+}
+
+tw-passage[tags~="win"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+/* Passage you close the back door */
+tw-story[tags~="closeBackDoor"]{
+	background-image : url(https://a0.muscache.com/im/pictures/hosting/Hosting-1683221200277050191/original/551704d3-6e41-4774-9fcf-82d7944f4463.jpeg?im_w=1440);
+    background-size : cover;
+}
+
+tw-passage[tags~="closeBackDoor"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+/* Passage you close the main door */
+tw-story[tags~="closeMainDoor"]{
+	background-image : url(https://a0.muscache.com/im/pictures/hosting/Hosting-1683221200277050191/original/b7008a48-8e49-46f3-903d-d51cf75ea62a.jpeg?im_w=1440);
+    background-size : cover;
+}
+
+tw-passage[tags~="closeMainDoor"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+/* Passage you close the window */
+tw-story[tags~="closeWindow"]{
+	background-image : url(https://a0.muscache.com/im/pictures/hosting/Hosting-1683221200277050191/original/34dfc245-e7d8-46b4-b391-d598af69a74c.jpeg?im_w=1440);
+    background-size : cover;
+}
+
+tw-passage[tags~="closeWindow"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+/* Passage you don't open it */
+tw-story[tags~="dontOpenIt"]{
+	background-image : url(https://a0.muscache.com/im/pictures/hosting/Hosting-1683221200277050191/original/d37ccc07-9eee-44f5-819f-6a113bbe0238.jpeg?im_w=1440);
+    background-size : cover;
+}
+
+tw-passage[tags~="dontOpenIt"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+/* Passage you fall */
+tw-story[tags~="fall"]{
+	background-image : url(https://a0.muscache.com/im/pictures/hosting/Hosting-1683221200277050191/original/9f26eba1-3e5b-44a9-815a-d3f0878dd311.jpeg?im_w=1440);
+    background-size : cover;
+}
+
+tw-passage[tags~="fall"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+/* Passage you open it */
+tw-story[tags~="openIt"]{
+	background-image : url(https://a0.muscache.com/im/pictures/hosting/Hosting-1683221200277050191/original/d37ccc07-9eee-44f5-819f-6a113bbe0238.jpeg?im_w=1440);
+    background-size : cover;
+}
+
+tw-passage[tags~="openIt"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+/* Passage you stay in the house */
+tw-story[tags~="stayInHouse"]{
+	background-image : url(https://a0.muscache.com/im/pictures/hosting/Hosting-1683221200277050191/original/a73c4d47-1354-4fa7-8a01-ec60391d7419.jpeg?im_w=1440);
+    background-size : cover;
+}
+
+tw-passage[tags~="stayInHouse"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+/* Passage you take a knife */
+tw-story[tags~="takeKnife"]{
+	background-image : url(https://a0.muscache.com/im/pictures/hosting/Hosting-1683221200277050191/original/a4a56b9a-c43d-498c-a5f8-d5683b837041.jpeg?im_w=1440);
+    background-size : cover;
+}
+
+tw-passage[tags~="takeKnife"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+/* Passage you take your phone */
+tw-story[tags~="takePhone"]{
+	background-image : url(https://a0.muscache.com/im/pictures/hosting/Hosting-1683221200277050191/original/768e48ec-8eec-4119-b017-a220af864163.jpeg?im_w=1440);
+    background-size : cover;
+}
+
+tw-passage[tags~="takePhone"]{
+  /* From https://css.glass */
+	background: rgba(255, 255, 255, 0.31);
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(9.8px);
+	-webkit-backdrop-filter: blur(9.8px);
+	border: 1px solid rgba(255, 255, 255, 0.32);
+  color : black;
+  padding: 24px;
+}
+
+/* Passage you're changing rooms */
+tw-story[tags~="changingRooms"]{
+	background-image : url(https://a0.muscache.com/im/pictures/hosting/Hosting-1683221200277050191/original/9f26eba1-3e5b-44a9-815a-d3f0878dd311.jpeg?im_w=1440);
+    background-size : cover;
+}
+
+tw-passage[tags~="changingRooms"]{
   /* From https://css.glass */
 	background: rgba(255, 255, 255, 0.31);
 	border-radius: 16px;
